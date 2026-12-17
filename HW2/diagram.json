@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "author": "Rattapong",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -91.3, "left": 14.2, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 201.9, "left": 90.6, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": -90,
+      "left": -159.4,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_green",
+      "top": -10,
+      "left": -165,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": -90,
+      "left": -92.2,
+      "attrs": { "color": "cyan" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_red",
+      "top": -10,
+      "left": -95,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -291.2,
+      "left": 255.2,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 38.6, "left": 384, "attrs": {} },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": -126.8,
+      "left": 336,
+      "attrs": { "horn": "cross" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "h-40", "v0" ] ],
+    [ "lcd1:VCC", "esp:VIN", "red", [ "h-50", "v250", "h-170" ] ],
+    [ "lcd1:SDA", "esp:D21", "blue", [ "h-60", "v60" ] ],
+    [ "lcd1:SCL", "esp:D22", "limegreen", [ "h-70", "v20" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v20", "h110", "v-130" ] ],
+    [ "dht1:SDA", "esp:D12", "green", [ "v30", "h140" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "v40", "h120" ] ],
+    [ "esp:D26", "r_green:2", "green", [ "h-130", "v-40" ] ],
+    [ "r_green:1", "led_green:A", "green", [ "v0" ] ],
+    [ "led_green:C", "esp:GND.2", "black", [ "v190", "h120" ] ],
+    [ "esp:D27", "r_red:2", "red", [ "h-60", "v-40" ] ],
+    [ "r_red:1", "led_red:A", "red", [ "v0" ] ],
+    [ "led_red:C", "esp:GND.2", "black", [ "v190", "h50" ] ],
+    [ "relay1:VCC", "esp:VIN", "red", [ "h-20", "v60", "h-190" ] ],
+    [ "relay1:GND", "esp:GND.2", "black", [ "h-30", "v40", "h-170" ] ],
+    [ "relay1:IN", "esp:D25", "cyan", [ "h-40", "v-100" ] ],
+    [ "servo1:V+", "esp:VIN", "red", [ "h-20", "v100", "h-380" ] ],
+    [ "servo1:GND", "esp:GND.2", "black", [ "h-30", "v85", "h-360" ] ],
+    [ "servo1:PWM", "esp:D14", "cyan", [ "h-40", "v-60", "h-340" ] ]
+  ],
+  "dependencies": {}
+}
